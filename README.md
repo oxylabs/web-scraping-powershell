@@ -1,6 +1,6 @@
 # Web Scraping With PowerShell: The Ultimate Guide
 
-[![Oxylabs promo code](https://raw.githubusercontent.com/oxylabs/product-integrations/refs/heads/master/Affiliate-Universal-1090x275.png)](https://oxylabs.io/pages/gitoxy?utm_source=github&utm_medium=referral&utm_content=web-scraping-powershell&utm_campaign=banner&groupid=877)`
+[![Oxylabs promo code](https://raw.githubusercontent.com/oxylabs/product-integrations/refs/heads/master/Affiliate-Universal-1090x275.png)](https://oxylabs.io/pages/gitoxy?utm_source=github&utm_medium=referral&utm_content=web-scraping-powershell&utm_campaign=banner&groupid=877)
 
 <p align="left">
   <a href="https://oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=web-scraping-powershell&utm_campaign=banner&groupid=877"><img src="https://img.shields.io/badge/%F0%9F%9A%80_Get_Started-FF6B35?style=for-the-badge" alt="Get started"></a>
@@ -17,6 +17,25 @@
 PowerShell is often used in the data acquisition field. This guide will let us through several examples to scrape data with PowerShell. We will also see why and how PowerHTML fits in the scraping process- let's get started. 
 
 **Note:** Don't miss reading our detailed guide on [web scraping with PowerShell and PowerHTML](https://oxylabs.io/blog/powershell-web-scraping?utm_source=github&utm_medium=referral&utm_content=web-scraping-powershell&groupid=877). 
+
+- [What is web scraping with PowerShell?](#what-is-web-scraping-with-powershell)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
+## What is web scraping with PowerShell?
+
+Web scraping with PowerShell means using the shell's own cmdlets — chiefly
+`Invoke-WebRequest` — to fetch public web pages and turn them into PowerShell objects, rather
+than reaching for Python or Node.js.
+
+It is a natural fit where PowerShell is already the automation language: the output is objects,
+so `Where-Object`, `Sort-Object` and `Export-Csv` work on scraped data the same way they work on
+anything else. `Invoke-WebRequest` parses links and forms for you; for real DOM queries this
+guide adds [PowerHTML](https://www.powershellgallery.com/packages/PowerHTML), which wraps the
+HTML Agility Pack and gives you XPath.
 
 ## Target for Scraping Examples
 
@@ -132,4 +151,53 @@ Write-Output 'Extracted Book Details Parsed from HTML table'
 $BookDetails
 ```
 
+## Practical use cases
 
+| Use case | What it shows |
+| --- | --- |
+| Fetching pages | `Invoke-WebRequest` against a target, and what it returns beyond the raw body |
+| Link extraction | Category URLs pulled from the index page with the `Links` property and a regex |
+| Per-item collection | A single product page reduced to the fields you want |
+| Bulk collection | Every item in a category, by looping over the links collected earlier |
+| HTML parsing | PowerHTML and `SelectNodes`, for the structure `Invoke-WebRequest` does not give you |
+| Table extraction | An HTML table turned into PowerShell objects you can sort, filter and export |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=web-scraping-powershell&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### Does this work on PowerShell 5.1, or only PowerShell Core?
+
+Both, with one caveat: on Windows PowerShell 5.1 `Invoke-WebRequest` returns a parsed HTML document via Internet Explorer's engine, while PowerShell Core returns the raw content only. The PowerHTML examples below work the same on either, which is why they are the recommended route.
+
+### Why use PowerHTML instead of a regex?
+
+A regex over HTML breaks on the first nested or reordered tag. PowerHTML parses the document into a tree, so `SelectNodes('//table')` keeps working when markup around it changes.
+
+### Can I use a proxy with `Invoke-WebRequest`?
+
+Yes — `-Proxy` takes the address and `-ProxyCredential` takes a `PSCredential` object. See [Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=web-scraping-powershell&groupid=877) and the [proxies documentation](https://developers.oxylabs.io/products/proxies?utm_source=github&utm_medium=referral&utm_content=web-scraping-powershell&groupid=877).
+
+### What about pages that need JavaScript?
+
+`Invoke-WebRequest` does not run scripts, so a client-side rendered page comes back without its content. Have [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=web-scraping-powershell&groupid=877) render it and return the finished HTML, then parse that with PowerHTML as usual.
+
+## Learn more
+
+- [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=web-scraping-powershell&groupid=877) — managed fetching and rendering, and its [documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=web-scraping-powershell&groupid=877)
+- [Web scraping with PowerShell and PowerHTML](https://oxylabs.io/blog/powershell-web-scraping?utm_source=github&utm_medium=referral&utm_content=web-scraping-powershell&groupid=877) — the full write-up
+- [Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=web-scraping-powershell&groupid=877)
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=web-scraping-powershell&groupid=877)
+- [Web scraping tutorials](https://github.com/oxylabs/web-scraping-tutorials)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=web-scraping-powershell&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
