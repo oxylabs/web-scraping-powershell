@@ -10,7 +10,7 @@
   <a href="https://www.youtube.com/@oxylabs"><img src="https://img.shields.io/badge/%E2%96%B6%EF%B8%8F_YouTube-FF0000?style=for-the-badge" alt="YouTube"></a>
 </p>
 
-[<img src="https://img.shields.io/static/v1?label=&message=PowerShell&color=brightgreen" />]() [<img src="https://img.shields.io/static/v1?label=&message=PowerHTML&color=yellow" />]() [<img src="https://img.shields.io/static/v1?label=&message=Web%20Scraping&color=important" />](https://github.com/topics/web-scraping)
+[<img src="https://img.shields.io/static/v1?label=&message=PowerShell&color=brightgreen" />](https://github.com/topics/powershell) [<img src="https://img.shields.io/static/v1?label=&message=PowerHTML&color=yellow" />](https://github.com/topics/powershell) [<img src="https://img.shields.io/static/v1?label=&message=Web%20Scraping&color=important" />](https://github.com/topics/web-scraping)
 
 [PowerShell Core](https://github.com/PowerShell/PowerShell) (an advanced version of Windows PowerShell with open-source and cross-platform properties) is a configuration and automation engine for solving tasks and issues designed by Microsoft. PowerShell and its successors consist of a scripting language with object-oriented support and a command line shell. 
 
